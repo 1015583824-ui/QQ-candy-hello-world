@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP in Python: Visual Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .content {
+            display: none;
+        }
+        
+        .content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .diagram {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .class-box {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 400px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .class-name {
+            font-weight: bold;
+            font-size: 20px;
+            color: #667eea;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .attributes, .methods {
+            margin: 10px 0;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 8px;
+        }
+        
+        .item {
+            padding: 5px 0;
+            color: #555;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .keyword { color: #ff79c6; }
+        .string { color: #50fa7b; }
+        .function { color: #8be9fd; }
+        .comment { color: #6272a4; }
+        
+        .object-instance {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border: 2px solid #e17055;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px;
+            min-width: 150px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+        
+        .inheritance-diagram {
+            text-align: center;
+        }
+        
+        .parent-class {
+            background: #74b9ff;
+            border: 3px solid #0984e3;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .arrow {
+            font-size: 40px;
+            color: #0984e3;
+            margin: 10px 0;
+        }
+        
+        .child-classes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .child-class {
+            background: #55efc4;
+            border: 3px solid #00b894;
+            padding: 20px;
+            border-radius: 8px;
+            min-width: 150px;
+        }
+        
+        .explanation {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 OOP in Python: Visual Guide</h1>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('basics')">1. Basics</button>
+            <button class="tab" onclick="showTab('class')">2. Classes</button>
+            <button class="tab" onclick="showTab('objects')">3. Objects</button>
+            <button class="tab" onclick="showTab('inheritance')">4. Inheritance</button>
+            <button class="tab" onclick="showTab('encapsulation')">5. Encapsulation</button>
+        </div>
+        
+        <div id="basics" class="content active">
+            <h2>What is OOP?</h2>
+            <div class="explanation">
+                <strong>Object-Oriented Programming (OOP)</strong> is a way of organising code by grouping related data and functions together into "objects". Think of it like organising a toolbox - instead of having loose tools everywhere, you group them by purpose.
+            </div>
+            
+            <div class="diagram">
+                <h3 style="text-align: center; margin-bottom: 20px;">The Four Pillars of OOP</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div style="background: #fff; padding: 20px; border-radius: 8px; border: 2px solid #667eea;">
+                        <h4>📦 Encapsulation</h4>
+                        <p>Bundle data and methods together</p>
+                    </div>
+                    <div style="background: #fff; padding: 20px; border-radius: 8px; border: 2px solid #764ba2;">
+                        <h4>🧬 Inheritance</h4>
+                        <p>Reuse code from parent classes</p>
+                    </div>
+                    <div style="background: #fff; padding: 20px; border-radius: 8px; border: 2px solid #f093fb;">
+                        <h4>🎭 Polymorphism</h4>
+                        <p>Same method, different behavior</p>
+                    </div>
+                    <div style="background: #fff; padding: 20px; border-radius: 8px; border: 2px solid #4facfe;">
+                        <h4>🎨 Abstraction</h4>
+                        <p>Hide complexity, show essentials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="class" class="content">
+            <h2>Classes: The Blueprint</h2>
+            <div class="explanation">
+                A <strong>class</strong> is like a blueprint or template. It defines what data (attributes) and behaviors (methods) objects will have.
+            </div>
+            
+            <div class="diagram">
+                <div class="class-box">
+                    <div class="class-name">🐕 Dog</div>
+                    <div class="attributes">
+                        <div class="section-title">Attributes (Data):</div>
+                        <div class="item">• name</div>
+                        <div class="item">• age</div>
+                        <div class="item">• breed</div>
+                    </div>
+                    <div class="methods">
+                        <div class="section-title">Methods (Actions):</div>
+                        <div class="item">• bark()</div>
+                        <div class="item">• eat()</div>
+                        <div class="item">• sleep()</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-block">
+<span class="keyword">class</span> <span class="function">Dog</span>:
+    <span class="comment"># Constructor - runs when creating a new dog</span>
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name, age, breed):
+        self.name = name      <span class="comment"># attribute</span>
+        self.age = age        <span class="comment"># attribute</span>
+        self.breed = breed    <span class="comment"># attribute</span>
+    
+    <span class="comment"># Method - an action the dog can do</span>
+    <span class="keyword">def</span> <span class="function">bark</span>(self):
+        <span class="keyword">return</span> <span class="string">f"</span><span class="string">{self.name} says Woof!"</span>
+    
+    <span class="keyword">def</span> <span class="function">celebrate_birthday</span>(self):
+        self.age += 1
+        <span class="keyword">return</span> <span class="string">f"</span><span class="string">{self.name} is now {self.age} years old!"</span>
+            </div>
+        </div>
+        
+        <div id="objects" class="content">
+            <h2>Objects: Real Instances</h2>
+            <div class="explanation">
+                An <strong>object</strong> is a specific instance created from a class. The class is the blueprint, the object is the actual thing built from it.
+            </div>
+            
+            <div class="diagram">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div class="class-box" style="display: inline-block;">
+                        <div class="class-name">🐕 Dog Class (Blueprint)</div>
+                    </div>
+                    <div class="arrow">⬇️</div>
+                    <h3 style="margin: 20px 0;">Creates multiple objects:</h3>
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <div class="object-instance">
+                        <strong>buddy</strong><br>
+                        name: "Buddy"<br>
+                        age: 3<br>
+                        breed: "Golden Retriever"
+                    </div>
+                    <div class="object-instance">
+                        <strong>max</strong><br>
+                        name: "Max"<br>
+                        age: 5<br>
+                        breed: "Beagle"
+                    </div>
+                    <div class="object-instance">
+                        <strong>luna</strong><br>
+                        name: "Luna"<br>
+                        age: 2<br>
+                        breed: "Husky"
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-block">
+<span class="comment"># Creating objects from the Dog class</span>
+buddy = Dog(<span class="string">"Buddy"</span>, 3, <span class="string">"Golden Retriever"</span>)
+max = Dog(<span class="string">"Max"</span>, 5, <span class="string">"Beagle"</span>)
+luna = Dog(<span class="string">"Luna"</span>, 2, <span class="string">"Husky"</span>)
+
+<span class="comment"># Each object has its own data</span>
+<span class="keyword">print</span>(buddy.bark())  <span class="comment"># Output: Buddy says Woof!</span>
+<span class="keyword">print</span>(max.bark())    <span class="comment"># Output: Max says Woof!</span>
+
+<span class="comment"># Each object can change independently</span>
+buddy.celebrate_birthday()
+<span class="keyword">print</span>(buddy.age)     <span class="comment"># Output: 4 (buddy aged)</span>
+<span class="keyword">print</span>(max.age)       <span class="comment"># Output: 5 (max stayed the same)</span>
+            </div>
+        </div>
+        
+        <div id="inheritance" class="content">
+            <h2>Inheritance: Reusing Code</h2>
+            <div class="explanation">
+                <strong>Inheritance</strong> lets you create a new class based on an existing class. The child class inherits all attributes and methods from the parent, and can add its own or override parent methods.
+            </div>
+            
+            <div class="diagram">
+                <div class="inheritance-diagram">
+                    <div class="parent-class">
+                        <strong>🐾 Animal (Parent)</strong><br>
+                        • name<br>
+                        • age<br>
+                        • eat()<br>
+                        • sleep()
+                    </div>
+                    <div class="arrow">⬇️ inherits from</div>
+                    <div class="child-classes">
+                        <div class="child-class">
+                            <strong>🐕 Dog</strong><br>
+                            + breed<br>
+                            + bark()
+                        </div>
+                        <div class="child-class">
+                            <strong>🐱 Cat</strong><br>
+                            + color<br>
+                            + meow()
+                        </div>
+                        <div class="child-class">
+                            <strong>🐦 Bird</strong><br>
+                            + wingspan<br>
+                            + fly()
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-block">
+<span class="comment"># Parent class</span>
+<span class="keyword">class</span> <span class="function">Animal</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name, age):
+        self.name = name
+        self.age = age
+    
+    <span class="keyword">def</span> <span class="function">eat</span>(self):
+        <span class="keyword">return</span> <span class="string">f"</span><span class="string">{self.name} is eating"</span>
+
+<span class="comment"># Child class - inherits from Animal</span>
+<span class="keyword">class</span> <span class="function">Dog</span>(Animal):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name, age, breed):
+        <span class="keyword">super</span>().__init__(name, age)  <span class="comment"># Call parent constructor</span>
+        self.breed = breed
+    
+    <span class="keyword">def</span> <span class="function">bark</span>(self):
+        <span class="keyword">return</span> <span class="string">f"</span><span class="string">{self.name} says Woof!"</span>
+
+<span class="comment"># Dog has both Animal methods AND its own</span>
+buddy = Dog(<span class="string">"Buddy"</span>, 3, <span class="string">"Golden Retriever"</span>)
+<span class="keyword">print</span>(buddy.eat())   <span class="comment"># From Animal class</span>
+<span class="keyword">print</span>(buddy.bark())  <span class="comment"># From Dog class</span>
+            </div>
+        </div>
+        
+        <div id="encapsulation" class="content">
+            <h2>Encapsulation: Protecting Data</h2>
+            <div class="explanation">
+                <strong>Encapsulation</strong> means bundling data and methods together, and controlling access to them. In Python, we use naming conventions to indicate privacy levels.
+            </div>
+            
+            <div class="diagram">
+                <div class="class-box">
+                    <div class="class-name">💰 BankAccount</div>
+                    <div class="attributes">
+                        <div class="section-title">Public (anyone can access):</div>
+                        <div class="item">• owner ✅</div>
+                        <div class="section-title" style="margin-top: 15px;">Private (internal use):</div>
+                        <div class="item">• __balance 🔒</div>
+                        <div class="item">• __pin 🔒</div>
+                    </div>
+                    <div class="methods">
+                        <div class="section-title">Public Methods:</div>
+                        <div class="item">• deposit(amount)</div>
+                        <div class="item">• get_balance()</div>
+                        <div class="section-title" style="margin-top: 15px;">Private Methods:</div>
+                        <div class="item">• __validate_pin()</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-block">
+<span class="keyword">class</span> <span class="function">BankAccount</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, owner, initial_balance):
+        self.owner = owner                <span class="comment"># Public</span>
+        self.__balance = initial_balance  <span class="comment"># Private (note the __)</span>
+    
+    <span class="comment"># Public method - anyone can use</span>
+    <span class="keyword">def</span> <span class="function">deposit</span>(self, amount):
+        <span class="keyword">if</span> amount > 0:
+            self.__balance += amount
+            <span class="keyword">return</span> <span class="string">f"</span><span class="string">Deposited ${amount}"</span>
+    
+    <span class="comment"># Public method to safely access private data</span>
+    <span class="keyword">def</span> <span class="function">get_balance</span>(self):
+        <span class="keyword">return</span> self.__balance
+    
+    <span class="comment"># Private method - internal use only</span>
+    <span class="keyword">def</span> <span class="function">__validate_transaction</span>(self):
+        <span class="comment"># Internal validation logic</span>
+        <span class="keyword">pass</span>
+
+<span class="comment"># Usage</span>
+account = BankAccount(<span class="string">"Alice"</span>, 1000)
+<span class="keyword">print</span>(account.owner)          <span class="comment"># ✅ Works - public</span>
+<span class="keyword">print</span>(account.get_balance())  <span class="comment"># ✅ Works - proper access</span>
+<span class="comment"># print(account.__balance)      # ❌ Error - private!</span>
+            </div>
+            
+            <div class="explanation" style="background: #fff3cd; border-left-color: #ffc107;">
+                <strong>💡 Key Benefit:</strong> Encapsulation prevents accidental changes to important data and provides a controlled interface for interaction.
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Hide all content
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected content and activate tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

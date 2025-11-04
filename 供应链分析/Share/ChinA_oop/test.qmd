@@ -1,0 +1,387 @@
+---
+title: "OOP in Python: Visual Guide"
+format: 
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    code-tools: true
+    embed-resources: true
+---
+
+# What is Object-Oriented Programming?
+
+::: {.callout-note}
+## Definition
+**Object-Oriented Programming (OOP)** is a way of organizing code by grouping related data and functions together into "objects". Think of it like organizing a toolbox - instead of having loose tools everywhere, you group them by purpose.
+:::
+
+## The Four Pillars of OOP
+
+```{mermaid}
+graph TD
+    A[OOP Pillars] --> B[📦 Encapsulation]
+    A --> C[🧬 Inheritance]
+    A --> D[🎭 Polymorphism]
+    A --> E[🎨 Abstraction]
+    
+    B --> B1[Bundle data and methods together]
+    C --> C1[Reuse code from parent classes]
+    D --> D1[Same method, different behavior]
+    E --> E1[Hide complexity, show essentials]
+    
+    style A fill:#667eea,color:#fff
+    style B fill:#764ba2,color:#fff
+    style C fill:#f093fb,color:#fff
+    style D fill:#4facfe,color:#fff
+    style E fill:#43e97b,color:#fff
+```
+
+# Classes: The Blueprint
+
+::: {.callout-tip}
+## Key Concept
+A **class** is like a blueprint or template. It defines what data (attributes) and behaviors (methods) objects will have.
+:::
+
+## Class Structure Diagram
+
+```{mermaid}
+classDiagram
+    class Dog {
+        +string name
+        +int age
+        +string breed
+        +bark() string
+        +eat() string
+        +sleep() string
+    }
+```
+
+## Python Code Example
+
+```{python}
+#| echo: true
+#| eval: true
+
+class Dog:
+    """A simple Dog class to demonstrate OOP concepts"""
+    
+    # Constructor - runs when creating a new dog
+    def __init__(self, name, age, breed):
+        self.name = name      # attribute
+        self.age = age        # attribute
+        self.breed = breed    # attribute
+    
+    # Method - an action the dog can do
+    def bark(self):
+        return f"{self.name} says Woof!"
+    
+    def celebrate_birthday(self):
+        self.age += 1
+        return f"{self.name} is now {self.age} years old!"
+
+# Example usage
+buddy = Dog("Buddy", 3, "Golden Retriever")
+print(buddy.bark())
+```
+
+# Objects: Real Instances
+
+::: {.callout-important}
+## Understanding Objects
+An **object** is a specific instance created from a class. The class is the blueprint, the object is the actual thing built from it.
+:::
+
+## Object Creation Diagram
+
+```{mermaid}
+graph TB
+    A[Dog Class Blueprint] --> B[buddy object]
+    A --> C[max object]
+    A --> D[luna object]
+    
+    B --> B1["name: 'Buddy'<br/>age: 3<br/>breed: 'Golden Retriever'"]
+    C --> C1["name: 'Max'<br/>age: 5<br/>breed: 'Beagle'"]
+    D --> D1["name: 'Luna'<br/>age: 2<br/>breed: 'Husky'"]
+    
+    style A fill:#667eea,color:#fff
+    style B fill:#ffeaa7
+    style C fill:#ffeaa7
+    style D fill:#ffeaa7
+```
+
+## Creating Multiple Objects
+
+```{python}
+#| echo: true
+#| eval: true
+
+# Creating objects from the Dog class
+buddy = Dog("Buddy", 3, "Golden Retriever")
+max = Dog("Max", 5, "Beagle")
+luna = Dog("Luna", 2, "Husky")
+
+# Each object has its own data
+print(buddy.bark())
+print(max.bark())
+print(luna.bark())
+
+# Each object can change independently
+print(buddy.celebrate_birthday())
+print(f"Buddy's age: {buddy.age}")
+print(f"Max's age: {max.age}")  # Max stays the same
+```
+
+# Inheritance: Reusing Code
+
+::: {.callout-tip}
+## Inheritance Benefits
+**Inheritance** lets you create a new class based on an existing class. The child class inherits all attributes and methods from the parent, and can add its own or override parent methods.
+:::
+
+## Inheritance Hierarchy
+
+```{mermaid}
+classDiagram
+    Animal <|-- Dog
+    Animal <|-- Cat
+    Animal <|-- Bird
+    
+    class Animal {
+        +string name
+        +int age
+        +eat()
+        +sleep()
+    }
+    
+    class Dog {
+        +string breed
+        +bark()
+    }
+    
+    class Cat {
+        +string color
+        +meow()
+    }
+    
+    class Bird {
+        +float wingspan
+        +fly()
+    }
+    
+    style Animal fill:#74b9ff,color:#fff
+    style Dog fill:#55efc4
+    style Cat fill:#55efc4
+    style Bird fill:#55efc4
+```
+
+## Inheritance Code Example
+
+```{python}
+#| echo: true
+#| eval: true
+
+# Parent class
+class Animal:
+    """Base Animal class"""
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    
+    def eat(self):
+        return f"{self.name} is eating"
+    
+    def sleep(self):
+        return f"{self.name} is sleeping"
+
+# Child class - inherits from Animal
+class Dog(Animal):
+    """Dog class that inherits from Animal"""
+    def __init__(self, name, age, breed):
+        super().__init__(name, age)  # Call parent constructor
+        self.breed = breed
+    
+    def bark(self):
+        return f"{self.name} says Woof!"
+
+# Child class - inherits from Animal
+class Cat(Animal):
+    """Cat class that inherits from Animal"""
+    def __init__(self, name, age, color):
+        super().__init__(name, age)
+        self.color = color
+    
+    def meow(self):
+        return f"{self.name} says Meow!"
+
+# Dog has both Animal methods AND its own
+buddy = Dog("Buddy", 3, "Golden Retriever")
+print(buddy.eat())   # From Animal class
+print(buddy.bark())  # From Dog class
+
+whiskers = Cat("Whiskers", 2, "Orange")
+print(whiskers.eat())  # From Animal class
+print(whiskers.meow()) # From Cat class
+```
+
+# Encapsulation: Protecting Data
+
+::: {.callout-warning}
+## Data Protection
+**Encapsulation** means bundling data and methods together, and controlling access to them. In Python, we use naming conventions to indicate privacy levels:
+
+- `public_attribute` - Anyone can access
+- `_protected_attribute` - Internal use (convention)
+- `__private_attribute` - Private (name mangling)
+:::
+
+## Encapsulation Diagram
+
+```{mermaid}
+classDiagram
+    class BankAccount {
+        +string owner ✅
+        -float __balance 🔒
+        -string __pin 🔒
+        +deposit(amount)
+        +withdraw(amount)
+        +get_balance()
+        -__validate_pin()
+    }
+    
+    note for BankAccount "Public members accessible\nPrivate members protected"
+```
+
+## Encapsulation Code Example
+
+```{python}
+#| echo: true
+#| eval: true
+
+class BankAccount:
+    """Bank account with encapsulated balance"""
+    
+    def __init__(self, owner, initial_balance):
+        self.owner = owner                # Public
+        self.__balance = initial_balance  # Private (note the __)
+    
+    # Public method - anyone can use
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            return f"Deposited ${amount}. New balance: ${self.__balance}"
+        return "Invalid amount"
+    
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            return f"Withdrew ${amount}. New balance: ${self.__balance}"
+        return "Insufficient funds or invalid amount"
+    
+    # Public method to safely access private data
+    def get_balance(self):
+        return f"Current balance: ${self.__balance}"
+    
+    # Private method - internal use only
+    def __validate_transaction(self, amount):
+        # Internal validation logic
+        return amount > 0 and amount <= self.__balance
+
+# Usage
+account = BankAccount("Alice", 1000)
+print(account.owner)          # ✅ Works - public
+print(account.get_balance())  # ✅ Works - proper access
+print(account.deposit(500))
+print(account.withdraw(200))
+
+# This would cause an error:
+# print(account.__balance)    # ❌ Error - private!
+```
+
+::: {.callout-note}
+## Key Benefit
+Encapsulation prevents accidental changes to important data and provides a controlled interface for interaction. The `__balance` attribute cannot be directly modified from outside the class, ensuring data integrity.
+:::
+
+# Complete Example: Putting It All Together
+
+```{python}
+#| echo: true
+#| eval: true
+
+class Vehicle:
+    """Base Vehicle class"""
+    def __init__(self, brand, model, year):
+        self.brand = brand
+        self.model = model
+        self.year = year
+        self.__mileage = 0  # Private attribute
+    
+    def drive(self, miles):
+        self.__mileage += miles
+        return f"Drove {miles} miles"
+    
+    def get_mileage(self):
+        return f"{self.__mileage} miles"
+    
+    def honk(self):
+        return "Beep beep!"
+
+class Car(Vehicle):
+    """Car class inheriting from Vehicle"""
+    def __init__(self, brand, model, year, num_doors):
+        super().__init__(brand, model, year)
+        self.num_doors = num_doors
+    
+    def honk(self):  # Override parent method
+        return f"The {self.brand} goes: Honk honk!"
+
+class Motorcycle(Vehicle):
+    """Motorcycle class inheriting from Vehicle"""
+    def __init__(self, brand, model, year, has_sidecar):
+        super().__init__(brand, model, year)
+        self.has_sidecar = has_sidecar
+    
+    def honk(self):  # Override parent method
+        return f"The {self.brand} goes: Beep!"
+
+# Create objects
+my_car = Car("Toyota", "Camry", 2020, 4)
+my_bike = Motorcycle("Harley", "Sportster", 2021, False)
+
+# Use inherited methods
+print(my_car.drive(100))
+print(my_car.get_mileage())
+
+print(my_bike.drive(50))
+print(my_bike.get_mileage())
+
+# Polymorphism - same method, different behavior
+print(my_car.honk())
+print(my_bike.honk())
+```
+
+# Summary
+
+::: {.callout-tip collapse="true"}
+## Quick Reference
+
+| Concept | Description | Python Syntax |
+|---------|-------------|---------------|
+| **Class** | Blueprint for objects | `class ClassName:` |
+| **Object** | Instance of a class | `obj = ClassName()` |
+| **Attribute** | Data stored in object | `self.attribute` |
+| **Method** | Function in a class | `def method(self):` |
+| **Inheritance** | Reuse parent code | `class Child(Parent):` |
+| **Encapsulation** | Private attributes | `self.__private` |
+| **Constructor** | Initialize object | `def __init__(self):` |
+
+:::
+
+## Additional Resources
+
+- [Python Official Documentation - Classes](https://docs.python.org/3/tutorial/classes.html)
+- [Real Python - OOP in Python](https://realpython.com/python3-object-oriented-programming/)
+- Practice creating your own classes with real-world examples!
